@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🌸 Happy New Month 🌸</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(to top, #ffedf0, #fff7f9);
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 2rem;
+      z-index: 10;
+      background: rgba(255,255,255,0.8);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .bird {
+      position: absolute;
+      width: 50px;
+      animation: fly 10s linear infinite;
+    }
+
+    @keyframes fly {
+      0% { left: -60px; top: calc(10% + 0px); transform: rotate(0deg);}
+      50% { top: calc(50% + 50px); transform: rotate(10deg);}
+      100% { left: 100%; top: calc(20% + 0px); transform: rotate(-10deg);}
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>
+    Happy new month 🌸<br>
+    Stay blessed and stay loved 💕<br>
+    I love you 😘
+  </h1>
+
+  <img src="https://i.ibb.co/yfR0kJp/bird.png" class="bird" style="animation-delay: 0s;">
+  <img src="https://i.ibb.co/yfR0kJp/bird.png" class="bird" style="animation-delay: 3s;">
+  <img src="https://i.ibb.co/yfR0kJp/bird.png" class="bird" style="animation-delay: 6s;">
+
+  <canvas id="flowerCanvas"></canvas>
+
+  <script>
+    // Flower animation
+    const canvas = document.getElementById('flowerCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const flowers = [];
+
+    function Flower() {
+      this.x = Math.random() * canvas.width;
+      this.y = canvas.height + 10;
+      this.size = 5 + Math.random() * 8;
+      this.speed = 1 + Math.random() * 2;
+      this.color = `hsl(${Math.random() * 360}, 70%, 70%)`;
+    }
+
+    Flower.prototype.update = function() {
+      this.y -= this.speed;
+      if(this.y < -10) {
+        this.y = canvas.height + 10;
+        this.x = Math.random() * canvas.width;
+      }
+    }
+
+    Flower.prototype.draw = function() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+    }
+
+    function initFlowers(count) {
+      for(let i=0; i<count; i++) {
+        flowers.push(new Flower());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      flowers.forEach(f => {
+        f.update();
+        f.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    initFlowers(100);
+    animate();
+  </script>
+
+</body>
+</html>
